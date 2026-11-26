@@ -3,7 +3,7 @@
    build.mjs — encrypts the site in src/ into the published pages.
 
    Every .html page in src/ gets its local CSS and JS inlined, is
-   encrypted with AES-256-GCM (key from PBKDF2-SHA256, 600 000
+   encrypted with AES-256-GCM (key from PBKDF2-SHA256, 1 000 000
    iterations) and written to the same path at the repo root as a
    small password page. Nothing readable is published: src/ is
    git-ignored, so the plaintext never leaves this machine.
@@ -16,7 +16,7 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SRC = join(ROOT, "src");
-const ITERATIONS = 600000;
+const ITERATIONS = 1000000;   // each password guess costs an attacker this many hashes
 
 const pass = process.env.SITE_PASS;
 if(!pass){ console.error("Set SITE_PASS, e.g. SITE_PASS='…' node tools/build.mjs"); process.exit(1); }
